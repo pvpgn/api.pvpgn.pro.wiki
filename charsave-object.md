@@ -5,7 +5,7 @@
 | `fileType` | string | Type of this object structure. Allowed values ["charinfo", "charsave", "charitem"].  |
 | `hash` | string[32] | (*readonly*) MD5 hash of `data` |
 | `hashWithOriginalStat` | string[32] | (*readonly*) MD5 hash of `data` with old original character "stat" instead of new. Sometimes after character editing bytes sequence of "stat" may differ from original and we use this `hashWithOriginalStat` to compare characters. |
-| `data` | string | Base64 encoded bytes of the character file |
+| `data` | string | Base64 encoded raw bytes of this charsave |
 | `version` | int | (*readonly*) File version |
 | `timeStamp` | int | (*readonly*) Last file modified time by the game |
 | `name` | string[16] | Character name |
