@@ -16,7 +16,7 @@ Create hashes from multiple passwords (up to 1000) per a request.
 
 Example https://api.pvpgn.pro/bnethash
 
-Post data must be json array ["hello", "world", "pvpgn", "rocks" ]
+Post data must be json array `["hello", "world", "pvpgn", "rocks" ]`
 
 Return [SuccessResponse](Response-Object#successresponse) with array of hashes
 ```
