@@ -38,10 +38,10 @@
 | `vitality` | int | Base value of vitality |
 | `skillPoints` | int | Number of unallocated skill points |
 | `skills` | byte array | 30 bytes of skill values. Each value range is 0-99 |
-| `playerItems`  | [charitem](charinfo-object) array | Items of the character |
-| `corpseItems` | [charitem](charinfo-object) array | Items in the character's corpse |
-| `golemItems`  | [charitem](charinfo-object) array | Items in the character's golem |
-| `mercItems` | [charitem](charinfo-object) array | Items of the character's mercenary |
+| `playerItems`  | [charitem](charitem-object) array | Items of the character |
+| `corpseItems` | [charitem](charitem-object) array | Items in the character's corpse |
+| `golemItems`  | [charitem](charitem-object) array | Items in the character's golem |
+| `mercItems` | [charitem](charitem-object) array | Items of the character's mercenary |
 
 
 
