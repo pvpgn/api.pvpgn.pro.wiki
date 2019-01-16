@@ -1,92 +1,32 @@
-# [POST] /d2char?type={fileType}
-Send a file and return json object which can be edited and send back to [PUT] method to get modified file.
+# [GET] /bnethash/{password}
 
-`fileType` allowed values are [`charinfo`, `charsave`, `charitem`] depending on appropriated file format which you upload. 
+Return a hash from a password string hashed with x-sha algorithm (broken sha)
 
-For example, if you want parse charsave file then upload in onto URL https://api.pvpgn.pro/d2char?type=charsave
+Example https://api.pvpgn.pro/bnethash/helloworld
 
-Returned object also depends on the uploaded file type:
-* [charinfo](charinfo-object)
-* [charsave](charsave-object)
-* [charitem](charitem-object).
-
-<details><summary>PHP Example</summary>
-<p>
-
-```PHP
-<?php
-define('MULTIPART_BOUNDARY', '--------------------------' . microtime(true));
-
-$url = "https://api.pvpgn.pro/d2char";
-$filename = "aerobus.d2s";
-
-$file_contents = file_get_contents($filename);    
-
-$context = stream_context_create(array(
-    'http' => array(
-          'method' => 'POST',
-          'header' => 'Content-Type: multipart/form-data; boundary=' . MULTIPART_BOUNDARY,
-          'content' => "--" . MULTIPART_BOUNDARY . "\r\n" . 
-            "Content-Disposition: form-data; name=\"file\"; filename=\"" . basename($filename) . "\"\r\n" .
-            "Content-Type: application/octet-stream\r\n\r\n" .
-            $file_contents ."\r\n--" . MULTIPART_BOUNDARY . "--\r\n",
-    )
-));
-
-// execute request
-$response = file_get_contents($url, false, $context);
-// print json result
-print_r($response);
+Return raw string with the hash
+```
+bf58704ddb23fad64a7ced94a151ad25930a23e6
 ```
 
-</p>
-</details>
 
+# [POST] /bnethash
 
-# [PUT] /d2char
-Send returned json object from the [POST] method and return bytes of the generated file.
+Create hashes from multiple passwords (up to 1000) per a request.
 
+Example https://api.pvpgn.pro/bnethash
 
-<details><summary>PHP Example</summary>
-<p>
+Post data must be json array ["hello", "world", "pvpgn", "rocks" ]
 
-```PHP
-// continue of the above example where $response is returned json string
-
-...
-
-// convert string to json object to get only "data" field
-$json = json_decode($response);
-$charsave = $json->data;
-
-// edit some data, for example character name
-$charsave->name = "hello world";
-
-// convert json object to string
-$json_data = json_encode($charsave);
-
-$context = stream_context_create([
-    'http' => [
-        'method' => 'PUT',
-        'header' => "Content-type: application/json\r\n" .
-                    "Accept: application/json\r\n" .
-                    "Connection: close\r\n" .
-                    "Content-length: " . strlen($json_data) . "\r\n",
-        'protocol_version' => 1.1,
-        'content' => $json_data
+Return [SuccessResponse](Response-Object#successresponse) with array of hashes
+```
+{
+    "data": [
+        "2e0236a3649381fe99cdce4b5b59adffa3167c7b",
+        "c36a2128da856b540a5a4327d865f4fee56400da",
+        "55f5e844ba4e32cd4297cde709ee82da534f7ca2",
+        "030f04b47110697174594e45d75304ab359537cf"
     ],
-    'ssl' => [
-        'verify_peer' => false,
-        'verify_peer_name' => false
-    ]
-]);
-
-// send request
-$file_contents_new = file_get_contents($url, false, $context);
-// save response bytes into a file
-file_put_contents("newchar.d2s", $file_contents_new);
-
+    "result": "success"
+}
 ```
-
-</p>
-</details>
