@@ -1,3 +1,8 @@
+This method allows you to:
+* Edit Diablo 2 charsave files (modify a flag like died or ladder, change name, delete/add items, etc)
+* Edit Diablo 2 single items pulled from charsave
+* Edit D2DBS charinfo files
+
 # [POST] /d2char?type={fileType}
 Send a file and return json object which can be edited and send back to [PUT] method to get modified file.
 
