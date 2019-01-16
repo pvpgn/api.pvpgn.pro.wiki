@@ -6,7 +6,7 @@ charinfo is used in PvPGN in account screen with characters list, and a characte
 
 | Key  | Data&nbsp;Type | Description |
 | ------------- | ------------- | ------------- |
-| `fileType` | string | Type of this object structure. Allowed values ["charinfo", "charsave", "charitem"].  |
+| `fileType` | string | Type of this object structure, should be "charinfo"  |
 | `hash` | string[32] | (*readonly*) MD5 hash of `data` |
 | `data` | string | Base64 encoded raw bytes of this charinfo |
 | `version` | byte | (*readonly*) File version |
