@@ -2,7 +2,7 @@
 
 | Key  | Data&nbsp;Type | Description |
 | ------------- | ------------- | ------------- |
-| `fileType` | string | Type of this object structure. Allowed values ["charinfo", "charsave", "charitem"].  |
+| `fileType` | string | Type of this object structure, should be "charsave"  |
 | `hash` | string[32] | (*readonly*) MD5 hash of `data` |
 | `hashWithOriginalStat` | string[32] | (*readonly*) MD5 hash of `data` with old original character "stat" instead of new. Sometimes after character editing bytes sequence of "stat" may differ from original and we use this `hashWithOriginalStat` to compare characters. |
 | `data` | string | Base64 encoded raw bytes of this charsave |
