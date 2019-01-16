@@ -1,4 +1,4 @@
-# charinfo object
+# charitem object
 
 charitem bytes can be saved as a standalone file and opened with ATMA V or Hero Editor.
 
