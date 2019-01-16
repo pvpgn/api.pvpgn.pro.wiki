@@ -2,46 +2,46 @@
 
 | Key  | Data&nbsp;Type | Description |
 | ------------- | ------------- | ------------- |
-| `playerItems`  | [charitem]() array | Items of the character |
-| `corpseItems` | [charitem]() array | Items in the character's corpse |
-| `golemItems`  | [charitem]() array | Items in the character's golem |
-| `mercItems` | [charitem]() array | Items of the character's mercenary |
 | `fileType` | string | Type of this object structure. Allowed values ["charinfo", "charsave", "charitem"].  |
 | `hash` | string[32] | (*readonly*) MD5 hash of `data` |
 | `hashWithOriginalStat` | string[32] | (*readonly*) MD5 hash of `data` with old original character "stat" instead of new. Sometimes after character editing bytes sequence of "stat" may differ from original and we use this `hashWithOriginalStat` to compare characters. |
 | `data` | string | Base64 encoded bytes of the character file |
-| `version` | int | (*readonly*) Version of the file |
+| `version` | int | (*readonly*) File version |
 | `timeStamp` | int | (*readonly*) Last file modified time by the game |
 | `name` | string[16] | Character name |
 | `class` | byte | Character class index. Allowed values [0, 1, 2, 3, 4, 5, 6] |
-| `classTitle` | string | String representation of the `class`. Allowed valies ["Amazon", "Sorceress", "Necromancer", "Paladin", "Barbarian", "Druid", "Assassin"] |
-| `progression` | byte | Characteer difficulty |
-| `difficultyTitle` | byte | (*readonly*) String representation of values set: `progression`, `expansion`. Allowed values ["Normal", "Nightmare", "Hell"] |
-| `charTitle` | byte | (*readonly*) String representation of values set: `progression`, `expansion`, `hardcore`, `class` |
+| `classTitle` | string | (*readonly*) String representation of the `class`. Allowed values ["Amazon", "Sorceress", "Necromancer", "Paladin", "Barbarian", "Druid", "Assassin"] |
+| `progression` | byte | Character difficulty |
+| `difficultyTitle` | string | (*readonly*) String representation of values set: `progression`, `expansion`. Allowed values ["Normal", "Nightmare", "Hell"] |
+| `charTitle` | string | (*readonly*) String representation of values set: `progression`, `expansion`, `hardcore`, `class` |
 | `died` | bool | Character has died. For non-hardcore characters it means that it has died at least one time. |
-| expansion | bool | Is expansion or original |
-| hardcore | bool | Is hardcore or softcore |
-| ladder | bool | Is ladder or non-ladder |
-| hasMercenary | bool | (*readonly*) Character has mercenary or not |
-| mercenaryExp | unsigned int | (*readonly*) Mercenary's experience points |
-| mercenaryNameId | int | (*readonly*) ID Of mercenary's name |
-| mercenaryType | int | (*readonly*) Mercenary type |
-| baseHitpoints | int | Base value of hitpoints |
-| baseMana | int | Base value of mana |
-| baseStamina | int | Base value of stamina  |
-| hitpoints | int | Current value of hitpoints |
-| mana | int | Current value of mana |
-| stamina | int | Current value of stamina |
-| gold | unsigned int | Amount of gold character has in inventory |
-| goldBank | unsigned int | Amount of gold character has in the bank |
-| level | byte | 1-99 is allowed range |
-| experience | unsigned int | Character experience. Should not be changed, because if value is wrong then it will be corrected for the given `level` |
-| dexterity | int | Base value of dexterity |
-| energy | int | Base value of energy |
-| strength | int | Base value of strength |
-| vitality | int | Base value of vitality |
-| skillPoints | int | Number of unallocated skill points |
-| skills | byte array | 30 bytes of skill values. Each value range is 0-99 |
+| `expansion` | bool | Is expansion or original |
+| `hardcore` | bool | Is hardcore or softcore |
+| `ladder` | bool | Is ladder or non-ladder |
+| `hasMercenary` | bool | (*readonly*) Character has mercenary or not |
+| `mercenaryExp` | unsigned int | (*readonly*) Mercenary's experience points |
+| `mercenaryNameId` | int | (*readonly*) ID Of mercenary's name |
+| `mercenaryType` | int | (*readonly*) Mercenary type |
+| `baseHitpoints` | int | Base value of hitpoints |
+| `baseMana` | int | Base value of mana |
+| `baseStamina` | int | Base value of stamina  |
+| `hitpoints` | int | Current value of hitpoints |
+| `mana` | int | Current value of mana |
+| `stamina` | int | Current value of stamina |
+| `gold` | unsigned int | Amount of gold character has in inventory |
+| `goldBank` | unsigned int | Amount of gold character has in the bank |
+| `level` | byte | Character level, 1-99 is allowed range |
+| `experience` | unsigned int | Character experience. Should not be changed, because if value is wrong then it will be corrected for the given `level` |
+| `dexterity` | int | Base value of dexterity |
+| `energy` | int | Base value of energy |
+| `strength` | int | Base value of strength |
+| `vitality` | int | Base value of vitality |
+| `skillPoints` | int | Number of unallocated skill points |
+| `skills` | byte array | 30 bytes of skill values. Each value range is 0-99 |
+| `playerItems`  | [charitem](charinfo-object) array | Items of the character |
+| `corpseItems` | [charitem](charinfo-object) array | Items in the character's corpse |
+| `golemItems`  | [charitem](charinfo-object) array | Items in the character's golem |
+| `mercItems` | [charitem](charinfo-object) array | Items of the character's mercenary |
 
 
 
