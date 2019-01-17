@@ -4,9 +4,12 @@ Return a hash from a password string hashed with x-sha algorithm (broken sha)
 
 Example https://api.pvpgn.pro/bnethash/helloworld
 
-Return raw string with the hash
+Return [SuccessResponse](Response-Object#successresponse) with a hash
 ```
-bf58704ddb23fad64a7ced94a151ad25930a23e6
+{
+    "data": "bf58704ddb23fad64a7ced94a151ad25930a23e6",
+    "result": "success"
+}
 ```
 
 
