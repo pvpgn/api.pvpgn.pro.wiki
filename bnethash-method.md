@@ -40,7 +40,7 @@ Return cracked password from xsha1 hash.
 
 Example https://api.pvpgn.pro/bnethash/crack/7b74e0970b2e55e863a9a5f17ce74eaa7d6933e8
 
-Return [SuccessResponse](Response-Object#successresponse) with a hash
+Return [SuccessResponse](Response-Object#successresponse) with a password
 ```
 {
     "data": "1234567890abcdef",
@@ -48,5 +48,26 @@ Return [SuccessResponse](Response-Object#successresponse) with a hash
 }
 ```
 
+PHP usage example
+```php
+<?php
 
+$hash = "7b74e0970b2e55e863a9a5f17ce74eaa7d6933e8";
+if ( $pass = crack_xsha1($hash) )
+    echo "password is '" . $pass . "'";
+else
+    echo "crack failed";
+
+function crack_xsha1($hash)
+{
+    $url = "https://api.pvpgn.pro/bnethash/crack/" . $hash;
+    if ( $response = file_get_contents($url) )
+	{
+		$json = json_decode($response);
+		if ($json->result == "success")
+			return $json->data;
+	}
+    return false;
+}
+```
 
