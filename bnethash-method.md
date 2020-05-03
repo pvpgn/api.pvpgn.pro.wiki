@@ -36,7 +36,7 @@ Return [SuccessResponse](Response-Object#successresponse) with array of hashes
 
 # [GET] /bnethash/crack/{hash}
 
-Return cracked password from xsha1 hash.
+Return cracked password up to 16 characters from xsha1 hash.
 
 Example https://api.pvpgn.pro/bnethash/crack/7b74e0970b2e55e863a9a5f17ce74eaa7d6933e8
 
